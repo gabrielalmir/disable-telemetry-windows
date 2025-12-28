@@ -232,8 +232,15 @@ try {
     Disable-Telemetry
     Disable-WindowsRecall
     Show-Summary
+    Write-Host "`nScript executed successfully!" -ForegroundColor Green
+    Write-Host "Exiting in 5 seconds..."
+    Start-Sleep -Seconds 5
+    exit 0
 }
 catch {
     Write-Status "An error occurred: $_" -Type "Error"
+    Write-Host "`nScript failed to complete." -ForegroundColor Red
+    Write-Host "Exiting in 5 seconds..."
+    Start-Sleep -Seconds 5
     exit 1
 }
